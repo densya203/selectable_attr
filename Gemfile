@@ -9,6 +9,7 @@ gem 'i18n'
 # Include everything needed to run rake, tests, features, etc.
 group :development do
   gem "rspec", "~> 2.10.0"
+  gem 'rspec-its'
   gem "yard"
   gem "bundler"
   gem "jeweler"
