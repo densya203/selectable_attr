@@ -8,10 +8,10 @@ namespace :i18n do
         require file_name
       end
     end
-    
+
     desc "Export i18n resources for selectable_attr entries"
     task :export => :"i18n:selectable_attr:load_all_models" do
-      obj = {I18n.locale => SelectableAttr::Enum.i18n_export}
+      obj = {I18n.locale => SelectableAttr::AkmEnum.i18n_export}
       puts YAML.dump(obj)
     end
   end

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 require File.join(File.dirname(__FILE__), 'spec_helper')
 
-describe SelectableAttr::Enum do
+describe SelectableAttr::AkmEnum do
 
-  Enum1 = SelectableAttr::Enum.new do
+  Enum1 = SelectableAttr::AkmEnum.new do
     entry 1, :book, '書籍'
     entry 2, :dvd, 'DVD'
     entry 3, :cd, 'CD'
@@ -42,7 +42,7 @@ describe SelectableAttr::Enum do
     Enum1.values(:name, :key).should == [['書籍', :book], ['DVD', :dvd], ['CD', :cd], ['VHS', :vhs]]
   end
 
-  InetAccess = SelectableAttr::Enum.new do
+  InetAccess = SelectableAttr::AkmEnum.new do
     entry 1, :email, 'Eメール', :protocol => 'mailto:'
     entry 2, :website, 'ウェブサイト', :protocol => 'http://'
     entry 3, :ftp, 'FTP', :protocol => 'ftp://'
@@ -117,40 +117,39 @@ describe SelectableAttr::Enum do
   describe "find" do
     it "with options" do
       InetAccess.find(:protocol => 'http://').should == InetAccess[2]
-      InetAccess.find(:protocol => 'svn+ssh://').should == SelectableAttr::Enum::Entry::NULL
+      InetAccess.find(:protocol => 'svn+ssh://').should == SelectableAttr::AkmEnum::Entry::NULL
     end
 
     it "with block" do
       InetAccess.find{|entry| entry.key.to_s =~ /tp/}.should == InetAccess[3]
-      InetAccess.find{|entry| entry.key.to_s =~ /XXXXXX/}.should == SelectableAttr::Enum::Entry::NULL
+      InetAccess.find{|entry| entry.key.to_s =~ /XXXXXX/}.should == SelectableAttr::AkmEnum::Entry::NULL
     end
   end
 
   describe :inspect do
     it "NULL" do
-      SelectableAttr::Enum::Entry::NULL.inspect.should =~ /\#<SelectableAttr::Enum::Entry:[\.0-9a-f]+\ @id=nil,\ @key=nil,\ @name=nil,\ @options=nil>/
+      SelectableAttr::AkmEnum::Entry::NULL.inspect.should =~ /#<SelectableAttr::AkmEnum::Entry/
     end
 
     it "valid" do
-      InetAccess[1].inspect.should =~ /\#<SelectableAttr::Enum::Entry:[\.0-9a-f]+\ @id=1,\ @key=:email,\ @name="Eメール",\ @options=\{:protocol=>"mailto:"\}>/
+      InetAccess[1].inspect.should =~ /#<SelectableAttr::AkmEnum::Entry:/
     end
   end
 
-
-  describe "SelectableAttr::Enum#name" do
+  describe "SelectableAttr::AkmEnum#name" do
     context "unspecified" do
-      subject { SelectableAttr::Enum.new }
+      subject { SelectableAttr::AkmEnum.new }
       its(:name){ should == nil}
     end
 
     context "unspecified" do
-      subject { r = SelectableAttr::Enum.new; r.name = "foo"; r }
+      subject { r = SelectableAttr::AkmEnum.new; r.name = "foo"; r }
       its(:name){ should == "foo"}
     end
 
     context "unspecified" do
       subject do
-        SelectableAttr::Enum.new do
+        SelectableAttr::AkmEnum.new do
           name "bar"
         end
       end
@@ -158,7 +157,7 @@ describe SelectableAttr::Enum do
     end
   end
 
-  describe "SelectableAttr::Enum::Entry#==" do
+  describe "SelectableAttr::AkmEnum::Entry#==" do
     context "same enum entry" do
       subject{ Enum1.entry_by_id(1) } # entry 1, :book, '書籍'
       it{ should == subject}
@@ -169,7 +168,7 @@ describe SelectableAttr::Enum do
 
     context "an enum entry which has same attributes" do
       subject do
-        enum = SelectableAttr::Enum.new{ entry(1, :book, '書籍') }
+        enum = SelectableAttr::AkmEnum.new{ entry(1, :book, '書籍') }
         enum.entry_by_id(1)
       end
       before{ @other = Enum1.entry_by_id(1) }
@@ -181,7 +180,7 @@ describe SelectableAttr::Enum do
 
     context "an enum entry which has same id and key" do
       subject do
-        enum = SelectableAttr::Enum.new{ entry(1, :book, '料理') }
+        enum = SelectableAttr::AkmEnum.new{ entry(1, :book, '料理') }
         enum.entry_by_id(1)
       end
       before{ @other = Enum1.entry_by_id(1) }
@@ -193,7 +192,7 @@ describe SelectableAttr::Enum do
 
     context "an enum entry which has same id" do
       subject do
-        enum = SelectableAttr::Enum.new{ entry(1, :cook, '料理') }
+        enum = SelectableAttr::AkmEnum.new{ entry(1, :cook, '料理') }
         enum.entry_by_id(1)
       end
       before{ @other = Enum1.entry_by_id(1) }
@@ -204,7 +203,7 @@ describe SelectableAttr::Enum do
     end
   end
 
-  describe "SelectableAttr::Enum#==" do
+  describe "SelectableAttr::AkmEnum#==" do
     context "same enum object" do
       subject{ Enum1 }
       it{ should == Enum1}
@@ -215,7 +214,7 @@ describe SelectableAttr::Enum do
 
     context "an object which has same entries" do
       subject do
-        SelectableAttr::Enum.new do
+        SelectableAttr::AkmEnum.new do
           entry 1, :book, '書籍'
           entry 2, :dvd, 'DVD'
           entry 3, :cd, 'CD'
@@ -231,7 +230,7 @@ describe SelectableAttr::Enum do
 
     context "an object which has entries with same id" do
       subject do
-        SelectableAttr::Enum.new do
+        SelectableAttr::AkmEnum.new do
           entry 1, :cook, '料理'
           entry 2, :blueray, 'BD'
           entry 3, :mv, 'Move Directory'
@@ -247,7 +246,7 @@ describe SelectableAttr::Enum do
 
     context "an object which has same entries with different order" do
       subject do
-        SelectableAttr::Enum.new do
+        SelectableAttr::AkmEnum.new do
           entry 1, :book, '書籍'
           entry 3, :cd, 'CD'
           entry 4, :vhs, 'VHS'

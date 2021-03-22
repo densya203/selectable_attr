@@ -4,6 +4,12 @@ require 'stringio'
 
 describe SelectableAttr do
 
+  before(:all) do
+    I18n.config.available_locales = [:en, :ja]
+    @default_locale_backup = I18n.default_locale
+    @locale_backup = I18n.locale
+  end
+
   def assert_enum_class_methods(klass, attr = :enum1)
     klass.send("#{attr}_enum").length.should == 3
     expected_hash_array = [
@@ -123,7 +129,7 @@ describe SelectableAttr do
         attr.to_s.gsub(/(.*)_code(.*)$/){"#{$1}#{$2}"}
       end
 
-      enum :enum_code1 do
+      akm_enum :enum_code1 do
         entry 1, :entry1, "エントリ1"
         entry 2, :entry2, "エントリ2"
         entry 3, :entry3, "エントリ3"
@@ -392,12 +398,12 @@ describe SelectableAttr do
 
     it "return constant by Symbol access" do
       enum1 = EnumMock10.enum_for(:enum1)
-      enum1.class.should == SelectableAttr::Enum
+      enum1.class.should == SelectableAttr::AkmEnum
     end
 
     it "return constant by String access" do
       enum1 = EnumMock10.enum_for('enum1')
-      enum1.class.should == SelectableAttr::Enum
+      enum1.class.should == SelectableAttr::AkmEnum
     end
 
     it "return nil for unexist attr" do
