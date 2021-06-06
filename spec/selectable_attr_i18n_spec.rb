@@ -39,22 +39,22 @@ describe SelectableAttr::AkmEnum do
 
   it 'test_enum1_i18n' do
     I18n.locale = :en
-    EnumI18n1.name_by_key(:entry1).should == "entry one"
-    EnumI18n1.name_by_key(:entry2).should == "entry two"
-    EnumI18n1.name_by_key(:entry3).should == "entry three"
-    EnumI18n1.names.should == ["entry one", "entry two", "entry three"]
+    expect(EnumI18n1.name_by_key(:entry1)).to eq("entry one")
+    expect(EnumI18n1.name_by_key(:entry2)).to eq("entry two")
+    expect(EnumI18n1.name_by_key(:entry3)).to eq("entry three")
+    expect(EnumI18n1.names).to eq(["entry one", "entry two", "entry three"])
 
     I18n.locale = :ja
-    EnumI18n1.name_by_key(:entry1).should == "エントリ壱"
-    EnumI18n1.name_by_key(:entry2).should == "エントリ弐"
-    EnumI18n1.name_by_key(:entry3).should == "エントリ参"
-    EnumI18n1.names.should == ["エントリ壱", "エントリ弐", "エントリ参"]
+    expect(EnumI18n1.name_by_key(:entry1)).to eq("エントリ壱")
+    expect(EnumI18n1.name_by_key(:entry2)).to eq("エントリ弐")
+    expect(EnumI18n1.name_by_key(:entry3)).to eq("エントリ参")
+    expect(EnumI18n1.names).to eq(["エントリ壱", "エントリ弐", "エントリ参"])
 
     I18n.locale = :en
-    EnumI18n1.name_by_key(:entry1).should == "entry one"
-    EnumI18n1.name_by_key(:entry2).should == "entry two"
-    EnumI18n1.name_by_key(:entry3).should == "entry three"
-    EnumI18n1.names.should == ["entry one", "entry two", "entry three"]
+    expect(EnumI18n1.name_by_key(:entry1)).to eq("entry one")
+    expect(EnumI18n1.name_by_key(:entry2)).to eq("entry two")
+    expect(EnumI18n1.name_by_key(:entry3)).to eq("entry three")
+    expect(EnumI18n1.names).to eq(["entry one", "entry two", "entry three"])
   end
 
   class EnumBase
@@ -74,23 +74,23 @@ describe SelectableAttr::AkmEnum do
     I18n.locale = :en
     I18n.default_locale = :ja
     I18n.locale = :ja
-    I18n.locale.should == :ja
-    SelectableAttrMock1.attr1_name_by_key(:entry1).should == "エントリ壱"
-    SelectableAttrMock1.attr1_name_by_key(:entry2).should == "エントリ弐"
-    SelectableAttrMock1.attr1_name_by_key(:entry3).should == "エントリ参"
-    SelectableAttrMock1.attr1_options.should == [["エントリ壱",1], ["エントリ弐",2], ["エントリ参",3]]
+    expect(I18n.locale).to eq(:ja)
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry1)).to eq("エントリ壱")
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry2)).to eq("エントリ弐")
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry3)).to eq("エントリ参")
+    expect(SelectableAttrMock1.attr1_options).to eq([["エントリ壱",1], ["エントリ弐",2], ["エントリ参",3]])
 
     I18n.locale = :ja
-    SelectableAttrMock1.attr1_name_by_key(:entry1).should == "エントリ壱"
-    SelectableAttrMock1.attr1_name_by_key(:entry2).should == "エントリ弐"
-    SelectableAttrMock1.attr1_name_by_key(:entry3).should == "エントリ参"
-    SelectableAttrMock1.attr1_options.should == [["エントリ壱",1], ["エントリ弐",2], ["エントリ参",3]]
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry1)).to eq("エントリ壱")
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry2)).to eq("エントリ弐")
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry3)).to eq("エントリ参")
+    expect(SelectableAttrMock1.attr1_options).to eq([["エントリ壱",1], ["エントリ弐",2], ["エントリ参",3]])
 
     I18n.locale = :en
-    SelectableAttrMock1.attr1_name_by_key(:entry1).should == "entry one"
-    SelectableAttrMock1.attr1_name_by_key(:entry2).should == "entry two"
-    SelectableAttrMock1.attr1_name_by_key(:entry3).should == "entry three"
-    SelectableAttrMock1.attr1_options.should == [["entry one",1], ["entry two",2], ["entry three",3]]
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry1)).to eq("entry one")
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry2)).to eq("entry two")
+    expect(SelectableAttrMock1.attr1_name_by_key(:entry3)).to eq("entry three")
+    expect(SelectableAttrMock1.attr1_options).to eq([["entry one",1], ["entry two",2], ["entry three",3]])
   end
 
   class SelectableAttrMock2 < EnumBase
@@ -104,16 +104,16 @@ describe SelectableAttr::AkmEnum do
 
   it 'test_enum1_i18n' do
     I18n.locale = :ja
-    SelectableAttrMock2.enum1_name_by_key(:entry1).should == "エントリ壱"
-    SelectableAttrMock2.enum1_name_by_key(:entry2).should == "エントリ弐"
-    SelectableAttrMock2.enum1_name_by_key(:entry3).should == "エントリ参"
-    SelectableAttrMock2.enum1_options.should == [["エントリ壱",1], ["エントリ弐",2], ["エントリ参",3]]
+    expect(SelectableAttrMock2.enum1_name_by_key(:entry1)).to eq("エントリ壱")
+    expect(SelectableAttrMock2.enum1_name_by_key(:entry2)).to eq("エントリ弐")
+    expect(SelectableAttrMock2.enum1_name_by_key(:entry3)).to eq("エントリ参")
+    expect(SelectableAttrMock2.enum1_options).to eq([["エントリ壱",1], ["エントリ弐",2], ["エントリ参",3]])
 
     I18n.locale = :en
-    SelectableAttrMock2.enum1_name_by_key(:entry1).should == "entry one"
-    SelectableAttrMock2.enum1_name_by_key(:entry2).should == "entry two"
-    SelectableAttrMock2.enum1_name_by_key(:entry3).should == "entry three"
-    SelectableAttrMock2.enum1_options.should == [["entry one",1], ["entry two",2], ["entry three",3]]
+    expect(SelectableAttrMock2.enum1_name_by_key(:entry1)).to eq("entry one")
+    expect(SelectableAttrMock2.enum1_name_by_key(:entry2)).to eq("entry two")
+    expect(SelectableAttrMock2.enum1_name_by_key(:entry3)).to eq("entry three")
+    expect(SelectableAttrMock2.enum1_options).to eq([["entry one",1], ["entry two",2], ["entry three",3]])
   end
 
 end

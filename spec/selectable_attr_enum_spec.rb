@@ -11,35 +11,35 @@ describe SelectableAttr::AkmEnum do
   end
 
   it "test_define" do
-    Enum1[1].id.should == 1
-    Enum1[2].id.should == 2
-    Enum1[3].id.should == 3
-    Enum1[4].id.should == 4
-    Enum1[1].key.should == :book
-    Enum1[2].key.should == :dvd
-    Enum1[3].key.should == :cd
-    Enum1[4].key.should == :vhs
-    Enum1[1].name.should == '書籍'
-    Enum1[2].name.should == 'DVD'
-    Enum1[3].name.should == 'CD'
-    Enum1[4].name.should == 'VHS'
+    expect(Enum1[1].id).to eq(1)
+    expect(Enum1[2].id).to eq(2)
+    expect(Enum1[3].id).to eq(3)
+    expect(Enum1[4].id).to eq(4)
+    expect(Enum1[1].key).to eq(:book)
+    expect(Enum1[2].key).to eq(:dvd)
+    expect(Enum1[3].key).to eq(:cd)
+    expect(Enum1[4].key).to eq(:vhs)
+    expect(Enum1[1].name).to eq('書籍')
+    expect(Enum1[2].name).to eq('DVD')
+    expect(Enum1[3].name).to eq('CD')
+    expect(Enum1[4].name).to eq('VHS')
 
-    Enum1[:book].id.should == 1
-    Enum1[:dvd ].id.should == 2
-    Enum1[:cd  ].id.should == 3
-    Enum1[:vhs ].id.should == 4
-    Enum1[:book].key.should == :book
-    Enum1[:dvd ].key.should == :dvd
-    Enum1[:cd  ].key.should == :cd
-    Enum1[:vhs ].key.should == :vhs
-    Enum1[:book].name.should == '書籍'
-    Enum1[:dvd].name.should  == 'DVD'
-    Enum1[:cd].name.should   == 'CD'
-    Enum1[:vhs].name.should  == 'VHS'
+    expect(Enum1[:book].id).to eq(1)
+    expect(Enum1[:dvd ].id).to eq(2)
+    expect(Enum1[:cd  ].id).to eq(3)
+    expect(Enum1[:vhs ].id).to eq(4)
+    expect(Enum1[:book].key).to eq(:book)
+    expect(Enum1[:dvd ].key).to eq(:dvd)
+    expect(Enum1[:cd  ].key).to eq(:cd)
+    expect(Enum1[:vhs ].key).to eq(:vhs)
+    expect(Enum1[:book].name).to eq('書籍')
+    expect(Enum1[:dvd].name).to  eq('DVD')
+    expect(Enum1[:cd].name).to   eq('CD')
+    expect(Enum1[:vhs].name).to  eq('VHS')
 
-    Enum1.values.should == [['書籍', 1], ['DVD', 2], ['CD', 3], ['VHS', 4]]
-    Enum1.values(:name, :id).should == [['書籍', 1], ['DVD', 2], ['CD', 3], ['VHS', 4]]
-    Enum1.values(:name, :key).should == [['書籍', :book], ['DVD', :dvd], ['CD', :cd], ['VHS', :vhs]]
+    expect(Enum1.values).to eq([['書籍', 1], ['DVD', 2], ['CD', 3], ['VHS', 4]])
+    expect(Enum1.values(:name, :id)).to eq([['書籍', 1], ['DVD', 2], ['CD', 3], ['VHS', 4]])
+    expect(Enum1.values(:name, :key)).to eq([['書籍', :book], ['DVD', :dvd], ['CD', :cd], ['VHS', :vhs]])
   end
 
   InetAccess = SelectableAttr::AkmEnum.new do
@@ -49,90 +49,90 @@ describe SelectableAttr::AkmEnum do
   end
 
   it "test_define_with_options" do
-    InetAccess[1].id.should == 1
-    InetAccess[2].id.should == 2
-    InetAccess[3].id.should == 3
-    InetAccess[1].key.should == :email
-    InetAccess[2].key.should == :website
-    InetAccess[3].key.should == :ftp
+    expect(InetAccess[1].id).to eq(1)
+    expect(InetAccess[2].id).to eq(2)
+    expect(InetAccess[3].id).to eq(3)
+    expect(InetAccess[1].key).to eq(:email)
+    expect(InetAccess[2].key).to eq(:website)
+    expect(InetAccess[3].key).to eq(:ftp)
 
 
-    InetAccess[1].name.should == 'Eメール'
-    InetAccess[2].name.should == 'ウェブサイト'
-    InetAccess[3].name.should == 'FTP'
-    InetAccess[1][:protocol].should == 'mailto:'
-    InetAccess[2][:protocol].should == 'http://'
-    InetAccess[3][:protocol].should == 'ftp://'
+    expect(InetAccess[1].name).to eq('Eメール')
+    expect(InetAccess[2].name).to eq('ウェブサイト')
+    expect(InetAccess[3].name).to eq('FTP')
+    expect(InetAccess[1][:protocol]).to eq('mailto:')
+    expect(InetAccess[2][:protocol]).to eq('http://')
+    expect(InetAccess[3][:protocol]).to eq('ftp://')
 
-    InetAccess[9].id.should be_nil
-    InetAccess[9].key.should be_nil
-    InetAccess[9].name.should be_nil
-    InetAccess[9][:protocol].should be_nil
-    InetAccess[9][:xxxx].should be_nil
+    expect(InetAccess[9].id).to be_nil
+    expect(InetAccess[9].key).to be_nil
+    expect(InetAccess[9].name).to be_nil
+    expect(InetAccess[9][:protocol]).to be_nil
+    expect(InetAccess[9][:xxxx]).to be_nil
   end
 
   it "test_get_by_option" do
-    InetAccess[:protocol => 'mailto:'].should == InetAccess[1]
-    InetAccess[:protocol => 'http://'].should == InetAccess[2]
-    InetAccess[:protocol => 'ftp://'].should == InetAccess[3]
+    expect(InetAccess[:protocol => 'mailto:']).to eq(InetAccess[1])
+    expect(InetAccess[:protocol => 'http://']).to eq(InetAccess[2])
+    expect(InetAccess[:protocol => 'ftp://']).to eq(InetAccess[3])
   end
 
   it "test_null?" do
-    InetAccess[1].null?.should == false
-    InetAccess[2].null?.should == false
-    InetAccess[3].null?.should == false
-    InetAccess[9].null?.should == true
-    InetAccess[:protocol => 'mailto:'].null?.should == false
-    InetAccess[:protocol => 'http://'].null?.should == false
-    InetAccess[:protocol => 'ftp://'].null?.should == false
-    InetAccess[:protocol => 'svn://'].null?.should == true
+    expect(InetAccess[1].null?).to eq(false)
+    expect(InetAccess[2].null?).to eq(false)
+    expect(InetAccess[3].null?).to eq(false)
+    expect(InetAccess[9].null?).to eq(true)
+    expect(InetAccess[:protocol => 'mailto:'].null?).to eq(false)
+    expect(InetAccess[:protocol => 'http://'].null?).to eq(false)
+    expect(InetAccess[:protocol => 'ftp://'].null?).to eq(false)
+    expect(InetAccess[:protocol => 'svn://'].null?).to eq(true)
   end
 
   it "test_null_object?" do
-    InetAccess[1].null_object?.should == false
-    InetAccess[2].null_object?.should == false
-    InetAccess[3].null_object?.should == false
-    InetAccess[9].null_object?.should == true
-    InetAccess[:protocol => 'mailto:'].null_object?.should == false
-    InetAccess[:protocol => 'http://'].null_object?.should == false
-    InetAccess[:protocol => 'ftp://'].null_object?.should == false
-    InetAccess[:protocol => 'svn://'].null_object?.should == true
+    expect(InetAccess[1].null_object?).to eq(false)
+    expect(InetAccess[2].null_object?).to eq(false)
+    expect(InetAccess[3].null_object?).to eq(false)
+    expect(InetAccess[9].null_object?).to eq(true)
+    expect(InetAccess[:protocol => 'mailto:'].null_object?).to eq(false)
+    expect(InetAccess[:protocol => 'http://'].null_object?).to eq(false)
+    expect(InetAccess[:protocol => 'ftp://'].null_object?).to eq(false)
+    expect(InetAccess[:protocol => 'svn://'].null_object?).to eq(true)
   end
 
   it "test_to_hash_array" do
-    Enum1.to_hash_array.should == [
+    expect(Enum1.to_hash_array).to eq([
         {:id => 1, :key => :book, :name => '書籍'},
         {:id => 2, :key => :dvd, :name => 'DVD'},
         {:id => 3, :key => :cd, :name => 'CD'},
         {:id => 4, :key => :vhs, :name => 'VHS'}
-      ]
+      ])
 
-    InetAccess.to_hash_array.should == [
+    expect(InetAccess.to_hash_array).to eq([
         {:id => 1, :key => :email, :name => 'Eメール', :protocol => 'mailto:'},
         {:id => 2, :key => :website, :name => 'ウェブサイト', :protocol => 'http://'},
         {:id => 3, :key => :ftp, :name => 'FTP', :protocol => 'ftp://'}
-      ]
+      ])
   end
 
   describe "find" do
     it "with options" do
-      InetAccess.find(:protocol => 'http://').should == InetAccess[2]
-      InetAccess.find(:protocol => 'svn+ssh://').should == SelectableAttr::AkmEnum::Entry::NULL
+      expect(InetAccess.find(:protocol => 'http://')).to eq(InetAccess[2])
+      expect(InetAccess.find(:protocol => 'svn+ssh://')).to eq(SelectableAttr::AkmEnum::Entry::NULL)
     end
 
     it "with block" do
-      InetAccess.find{|entry| entry.key.to_s =~ /tp/}.should == InetAccess[3]
-      InetAccess.find{|entry| entry.key.to_s =~ /XXXXXX/}.should == SelectableAttr::AkmEnum::Entry::NULL
+      expect(InetAccess.find{|entry| entry.key.to_s =~ /tp/}).to eq(InetAccess[3])
+      expect(InetAccess.find{|entry| entry.key.to_s =~ /XXXXXX/}).to eq(SelectableAttr::AkmEnum::Entry::NULL)
     end
   end
 
   describe :inspect do
     it "NULL" do
-      SelectableAttr::AkmEnum::Entry::NULL.inspect.should =~ /#<SelectableAttr::AkmEnum::Entry/
+      expect(SelectableAttr::AkmEnum::Entry::NULL.inspect).to match(/#<SelectableAttr::AkmEnum::Entry/)
     end
 
     it "valid" do
-      InetAccess[1].inspect.should =~ /#<SelectableAttr::AkmEnum::Entry:/
+      expect(InetAccess[1].inspect).to match(/#<SelectableAttr::AkmEnum::Entry:/)
     end
   end
 
