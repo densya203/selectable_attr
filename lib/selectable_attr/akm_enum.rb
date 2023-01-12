@@ -82,6 +82,10 @@ module SelectableAttr
       entry_by(key, :key)
     end
 
+    def entry_by_name(name)
+      entry_by(name, :name)
+    end
+
     def entry_by_id_or_key(id_or_key)
       entry_by(id_or_key, :id, :key)
     end
@@ -122,9 +126,11 @@ module SelectableAttr
     def options(*ids_or_keys); map_attrs([:name, :id], *ids_or_keys); end
 
     def key_by_id(id); entry_by_id(id).key; end
-    def id_by_key(key); entry_by_key(key).id; end
+    def key_by_name(name); entry_by_name(name).key; end
     def name_by_id(id); entry_by_id(id).name; end
     def name_by_key(key); entry_by_key(key).name; end
+    def id_by_key(key); entry_by_key(key).id; end
+    def id_by_name(name); entry_by_name(name).id; end
 
     def find(options = nil, &block)
       entries.detect{|entry|

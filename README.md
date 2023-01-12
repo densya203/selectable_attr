@@ -58,6 +58,10 @@ http://github.com/akm/selectable_attr_rails/tree/master
     => "1"
     irb(main):027:0> Person.gender_name_by_key(:male)
     => "男性"
+    irb(main):026:0> Person.gender_id_by_name("男性")
+    => "1"
+    irb(main):027:0> Person.gender_key_by_name("男性")
+    => :male
 
 また使用可能なインスタンスメソッドには以下のようなものがあります。
  

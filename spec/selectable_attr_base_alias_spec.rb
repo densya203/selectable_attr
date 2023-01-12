@@ -51,6 +51,15 @@ describe SelectableAttr do
     expect(klass.send("#{attr}_name_by_id", 1)).to eq("エントリ1")
     expect(klass.send("#{attr}_name_by_id", 2)).to eq("エントリ2")
     expect(klass.send("#{attr}_name_by_id", 3)).to eq("エントリ3")
+
+    expect(klass.send("#{attr}_id_by_name", nil)).to eq(nil)
+    expect(klass.send("#{attr}_id_by_name", "エントリ1")).to eq(1)
+    expect(klass.send("#{attr}_id_by_name", "エントリ2")).to eq(2)
+    expect(klass.send("#{attr}_id_by_name", "エントリ3")).to eq(3)
+    expect(klass.send("#{attr}_key_by_name", nil)).to eq(nil)
+    expect(klass.send("#{attr}_key_by_name", "エントリ1")).to eq(:entry1)
+    expect(klass.send("#{attr}_key_by_name", "エントリ2")).to eq(:entry2)
+    expect(klass.send("#{attr}_key_by_name", "エントリ3")).to eq(:entry3)
   end
 
   def assert_single_enum_instance_methods(obj, attr = :enum1)

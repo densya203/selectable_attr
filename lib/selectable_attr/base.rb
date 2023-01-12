@@ -216,6 +216,10 @@ module SelectableAttr
           define_method("#{base_name}_name_by_key"){|key|enum.name_by_key(key)}
           define_method("#{base_name}_entry_by_id"){|id|enum.entry_by_id(id)}
           define_method("#{base_name}_entry_by_key"){|key|enum.entry_by_key(key)}
+          define_method("#{base_name}_key_by_name"){|name|enum.key_by_name(name)}
+          define_method("#{base_name}_id_by_name"){|name|enum.id_by_name(name)}
+          define_method("#{base_name}_entry_by_name"){|name|enum.entry_by_name(name)}
+
         end
         if convertors = ENUM_ARRAY_METHODS[context[:convert_with] || :none]
           mod.module_eval do
