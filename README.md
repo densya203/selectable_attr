@@ -331,5 +331,65 @@ entryメソッドにブロックを渡すとエントリのオブジェクトに
  というようにentryメソッドに渡したブロックは、生成されるエントリオブジェクトのコンテキストでinstance_evalされるので、そのメソッドを定義することが可能です。
 
 
+## メソッド名の決まり方 (base_name)
+
+`selectable_attr :product_type_cd` のように定義すると、属性名から
+`_cd` / `_code` / `_cds` / `_codes` を取り除いた **base_name** が求められ、
+`product_type_options` のようにそれを前置したメソッドが定義されます。
+
+base_name の決め方は 3 通りあります。
+
+### 1. selectable_attr_name_pattern を変える
+
+    class Product
+      include ::SelectableAttr::Base
+      self.selectable_attr_name_pattern = /^product_|_cd$/
+
+      selectable_attr :product_type_cd do
+        entry '01', :book, '書籍'
+      end
+    end
+
+    Product.type_options # => [['書籍', '01']]
+
+### 2. attr_enumeable_base にブロックを渡す
+
+    class Product
+      include ::SelectableAttr::Base
+      attr_enumeable_base {|attr| attr.to_s.sub(/_cd$/, '') + '_kind' }
+
+      selectable_attr :product_type_cd do
+        entry '01', :book, '書籍'
+      end
+    end
+
+    Product.product_type_kind_options # => [['書籍', '01']]
+
+### 3. :base_name オプションを指定する
+
+呼び出し毎に base_name を指定したい場合はこちらを使います。
+
+    class Product
+      include ::SelectableAttr::Base
+
+      selectable_attr :product_type_cd, :base_name => 'type' do
+        entry '01', :book, '書籍'
+      end
+    end
+
+    Product.type_options # => [['書籍', '01']]
+
+### 属性名から base_name を引く
+
+どの方法で決まった base_name も `enum_base_name` で引くことができます。
+継承したサブクラスからも引けます。
+
+    Product.enum_base_name('product_type_cd') # => "type"
+    Product.enum_for('product_type_cd')       # => TYPE_ENUM
+
+selectable_attr_rails の View ヘルパーは、この `enum_base_name` を使って
+属性に対応する enum を探します。
+
+
 ## Credit
-Copyright (c) 2008 Takeshi AKIMA, released under the MIT lice nse
+Copyright (c) 2008 Takeshi AKIMA, released under the MIT license

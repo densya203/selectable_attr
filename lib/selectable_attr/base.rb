@@ -104,6 +104,7 @@ module SelectableAttr
             :attr => attr,
             :base_name => enum_base_name(attr)
           }.update(base_options)
+          register_selectable_attr_base_name(attr, context[:base_name])
           define_enum(context)
           define_accessor(context)
           yield(enum, context)
@@ -134,7 +135,34 @@ module SelectableAttr
         @base_name_processor = block
       end
 
+      # attr 名から実際に使われた base_name を引くための登録簿です。
+      # :base_name オプションのように既定の規則と異なる名前が使われても、
+      # 後から (View ヘルパーなどから) 正しい base_name を引けるようにします。
+      def selectable_attr_base_names
+        @selectable_attr_base_names ||= {}
+      end
+
+      def register_selectable_attr_base_name(attr, base_name)
+        selectable_attr_base_names[attr.to_s] = base_name.to_s
+      end
+
+      # 継承したクラスからも引けるようにスーパークラスを辿ります。
+      def registered_enum_base_name(attr)
+        klass = self
+        while klass.respond_to?(:selectable_attr_base_names)
+          result = klass.selectable_attr_base_names[attr.to_s]
+          return result if result
+          break unless klass.respond_to?(:superclass)
+          klass = klass.superclass
+        end
+        nil
+      end
+
       def enum_base_name(attr)
+        registered_enum_base_name(attr) || default_enum_base_name(attr)
+      end
+
+      def default_enum_base_name(attr)
         if @base_name_processor
           @base_name_processor.call(attr).to_s
         else

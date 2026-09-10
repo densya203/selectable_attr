@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |s|
   s.name = "selectable_attr"
-  s.version = "0.3.21"
+  s.version = "0.3.22"
 
   s.required_rubygems_version = Gem::Requirement.new(">= 0") if s.respond_to? :required_rubygems_version=
   s.authors = ["Takeshi Akima"]
@@ -27,7 +27,7 @@ Gem::Specification.new do |s|
     "install.rb",
     "lib/selectable_attr.rb",
     "lib/selectable_attr/base.rb",
-    "lib/selectable_attr/enum.rb",
+    "lib/selectable_attr/akm_enum.rb",
     "lib/selectable_attr/version.rb",
     "selectable_attr.gemspec",
     "spec/selectable_attr_base_alias_spec.rb",

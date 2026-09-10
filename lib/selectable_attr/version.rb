@@ -1,3 +1,3 @@
 module SelectableAttr
-  VERSION = '0.0.3'
+  VERSION = '0.3.22'
 end
