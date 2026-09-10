@@ -1,4 +1,4 @@
-# SelectableAttr [![Build Status](https://secure.travis-ci.org/akm/selectable_attr.png)](http://travis-ci.org/akm/selectable_attr)
+# SelectableAttr [![test](https://github.com/densya203/selectable_attr/actions/workflows/test.yml/badge.svg)](https://github.com/densya203/selectable_attr/actions/workflows/test.yml)
 
 ## Introduction
 selectable_attr は、コードが割り振られるような特定の属性について*コード*、*プログラム上での名前*、
