@@ -45,7 +45,7 @@ module SelectableAttr
         end,
 
         :to_attr_value => Proc.new do |enum, hash_array|
-          result = ''
+          result = +''
           hash_map = hash_array.inject({}){|dest, hash| dest[hash[:id]] = hash; dest}
           enum.each do |entry|
             hash = hash_map[entry.id]
