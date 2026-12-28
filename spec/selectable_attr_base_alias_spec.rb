@@ -364,34 +364,32 @@ describe SelectableAttr do
       class << self
         def columns; end
         def connection; end
-        def connectec?; end
         def table_exists?; end
       end
     end
 
-    it "should return false if column does exist" do
-      expect(ConnectableMock1).to receive(:connected?).and_return(true)
+    # ActiveRecord::Base.connection は Rails 7.2 以降で非推奨です
+    before { expect(ConnectableMock1).not_to receive(:connection) }
+
+    it "should return true if column does exist" do
       expect(ConnectableMock1).to receive(:table_exists?).and_return(true)
       expect(ConnectableMock1).to receive(:columns).and_return([double(:column1, :name => :column1)])
       expect(ConnectableMock1.has_attr(:column1)).to eq(true)
     end
 
     it "should return false if column doesn't exist" do
-      expect(ConnectableMock1).to receive(:connected?).and_return(true)
       expect(ConnectableMock1).to receive(:table_exists?).and_return(true)
       expect(ConnectableMock1).to receive(:columns).and_return([double(:column1, :name => :column1)])
       expect(ConnectableMock1.has_attr(:unknown_column)).to eq(false)
     end
 
-    it "should return nil unless connected" do
-      expect(ConnectableMock1).to receive(:connected?).and_return(false)
+    it "should return false if table doesn't exist" do
       expect(ConnectableMock1).to receive(:table_exists?).and_return(false)
       expect(ConnectableMock1.has_attr(:unknown_column)).to eq(false)
     end
 
-    it "should return nil if can't connection cause of Exception" do
-      expect(ConnectableMock1).to receive(:connected?).twice.and_return(false)
-      expect(ConnectableMock1).to receive(:connection).and_raise(IOError.new("can't connect to DB"))
+    it "should return nil if can't connect to DB" do
+      expect(ConnectableMock1).to receive(:table_exists?).and_raise(IOError.new("can't connect to DB"))
       expect(ConnectableMock1.has_attr(:unknown_column)).to eq(nil)
     end
   end

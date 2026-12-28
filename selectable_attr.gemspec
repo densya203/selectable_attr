@@ -22,10 +22,14 @@ Gem::Specification.new do |s|
   end
 
   s.add_runtime_dependency "i18n"
+  # Ruby 4.0 で default gem から外れたため、Bundler 経由で使うには明示が必要です
+  s.add_runtime_dependency "logger"
 
   s.add_development_dependency "rake"
   s.add_development_dependency "rspec", "~> 3.13"
   s.add_development_dependency "rspec-its"
+  s.add_development_dependency "activerecord"
+  s.add_development_dependency "sqlite3"
   s.add_development_dependency "yard"
   s.add_development_dependency "simplecov"
 end

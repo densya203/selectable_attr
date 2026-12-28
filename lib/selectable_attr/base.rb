@@ -100,7 +100,9 @@ module SelectableAttr
         args.each do |attr|
           context = {
             :enum => enum,
-            :attr_accessor => !has_attr(attr),
+            # カラムの有無が分からない (nil) 場合は定義しません。
+            # 実在するカラムを隠すと、代入した値が保存されなくなるためです。
+            :attr_accessor => has_attr(attr) == false,
             :attr => attr,
             :base_name => enum_base_name(attr)
           }.update(base_options)
@@ -117,18 +119,16 @@ module SelectableAttr
         enum
       end
 
+      # DB に接続できないなどの理由でカラムの有無が分からない場合は nil を返します。
+      # Rails 7.2 以降は接続が遅延され、table_exists? や columns で初めて
+      # 例外が発生するため、まとめて rescue します。
       def has_attr(attr)
         return true if self.method_defined?(attr)
         return false unless self.respond_to?(:columns)
-        if self.respond_to?(:connection) and self.respond_to?(:connected?)
-          begin
-            self.connection unless self.connected?
-          rescue Exception
-            return nil if !self.connected?
-          end
-        end
-        (respond_to?(:table_exists?) && self.table_exists?) ?
-          (self.columns || []).any?{|col|col.name.to_s == attr.to_s} : false
+        return false unless respond_to?(:table_exists?) && self.table_exists?
+        (self.columns || []).any?{|col|col.name.to_s == attr.to_s}
+      rescue StandardError
+        nil
       end
 
       def attr_enumeable_base(*args, &block)
